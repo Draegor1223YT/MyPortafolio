@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <title>Portafolio</title>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="header__nav main-nav">
+        <ul class="main-nav__list main-list">
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#home">INICIO</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#about">SOBRE MÍ</a>
+          </li>
+          <li class="main-list__item list-item">
+            <a class="list-item__link" href="#skills">MIS HABILIDADES</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="main">
+      <!-- Vista previa -->
+      <section class="main__home home" id="home">
+        <h1 class="home__title">Kevin Mosquera</h1>
+        <p class="home__subtitle">ESTUDIANTE DE INGENIERÍA DE SOFTWARE, TÉCNICO EN SISTEMAS TELEINFORMÁTICOS EN TELECOMUNICACIONES, PYTHON PROGRAMMER Y FULL STACK WEB DEVELOPER</p>
+      </section>
+      <!-- Acerca de mí -->
+      <section class="main__about about" id="about">
+        <h2 class="about__title">SOBRE MÍ</h2>
+        <div class="about__info info-block">
+          <p class="info-block__text">
+            Construyendo un puente personal de globalización tecnológica para capacitación de autómatas en múltiples campos de ingenierías y prioridad en optimización sin sacrificios.
+            Lo que sé hacer, lo hago con pasión y productividad. Lo que no sé hacer, lo aprendo con motivación.
+            10 años de experiencia en informática. Una de las mejores cualidades de mi persona se sostiene en la gran capacidad de comprensión lógica detrás de los sistemas.
+          </p>
+          <img
+            class="info-block__img"
+            src="{{ url_for('static', filename='img/profile.png') }}"
+            alt="Foto de perfil"
+            width="250"
+            height="250"
+          />
+        </div>
+      </section>
+      <!-- Sección de competencias (dinámica) -->
+      <section class="main__skills skills" id="skills">
+        <h2 class="skills__title">MIS HABILIDADES</h2>
+        <form action="/#skills" method="POST">
+          <ul class="skills__list skills-list">
+            {% for key, skill in skills.items() %}
+            <li class="skills-list__skill skill">
+              <img
+                class="skill__img"
+                src="{{ url_for('static', filename='img/' ~ skill.icon) }}"
+                alt="{{ skill.name }}"
+                width="150"
+                height="150"
+              />
+              <span class="skill__info">{{ skill.info }}</span>
+              <button class="skill__button" type="submit" name="skill" value="{{ key }}">MOSTRAR PROYECTO</button>
+            </li>
+            {% endfor %}
+          </ul>
+        </form>
+        {% if selected %}
+          <div class="skills__project project" id="project">
+            {% if selected.project_img %}
+            <img class="project__img" src="{{ url_for('static', filename='img/' ~ selected.project_img) }}" alt="Proyecto de {{ selected.name }}" width="500">
+            {% endif %}
+            <a class="project__link" href="{{ selected.link }}">Abrir en GitHub</a>
+          </div>
+        {% endif %}
+      </section>
+      <!-- Formulario de contacto -->
+      <section class="main__feedback feedback" id="feedback">
+        <h2 class="feedback__title">COMENTARIOS</h2>
+        <form action="/feedback#feedback" method="POST" class="feedback__form form">
+          <label for="email">
+            <input type="email" class="form__input" name="email" id="email" placeholder="Correo electrónico" required>
+          </label>
+          <label for="text">
+            <textarea name="text" class="form__input" id="text" cols="70" rows="10" required placeholder="Comentario"></textarea>
+          </label>
+          <button class="form__button" type="submit">ENVIAR</button>
+        </form>
+        {% if sent %}
+          <p class="feedback__sent">¡Gracias! Recibimos tu mensaje desde {{ email }}.</p>
+        {% endif %}
+      </section>
+    </main>
+    <!-- Pie de página con enlaces a redes sociales -->
+    <footer>
+
+    </footer>
+  </body>
+</html>
